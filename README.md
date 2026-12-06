@@ -18,6 +18,10 @@ verse-lead-finder/
 ├── leads_wound_care_Charlotte_NC_2026-11-30.csv    # Same run, CSV version
 ├── leads_home_health_Greenville_SC_2026-11-30.txt # Test run output (see Project Background)
 ├── leads_home_health_Greenville_SC_2026-11-30.csv # Same run, CSV version
+├── leads_home_health_New_York_NY_2026-12-05.txt   # NYC test run — 30 fresh leads (see Project Background)
+├── leads_home_health_New_York_NY_2026-12-05.csv   # Same run, CSV version
+├── leads_wound_care_New_York_NY_2026-12-05.txt    # NYC test run — empty report (see Project Background)
+├── leads_wound_care_New_York_NY_2026-12-05.csv    # Same run, CSV version
 └── README.md                                   # Main project overview
 ```
 
@@ -42,7 +46,7 @@ The recreation was built in three deliberate steps, each mirroring a decision in
 - **Dedupe:** Candidates are deduplicated against each other and against `existing_leads.csv` using pandas, matching on normalized name and phone number. This file is the stand-in for the original's read-side Salesforce integration; a marked stub in the code shows where a live Salesforce pull would slot in.
 - **Output:** The `.txt` export is the deliverable, formatted the way I actually used it — readable at a glance, one lead per block, ready to work from.
 
-One honest limitation, verified in testing: OpenStreetMap's coverage of these two business types in the US Southeast is thin. Test runs for wound care near Charlotte, NC (15 mi) and home health near Greenville, SC (25 mi) started from large raw candidate sets (241 and 354 healthcare nodes) but returned zero fresh leads after classification and dedupe, because so few of the mapped places are these clinic types. The dedupe and blocklist mechanics were proven separately with a labelled synthetic test (known lead removed, blocked agency removed, in-set duplicate dropped, one survivor kept). Against a data source with denser coverage of these businesses, the same pipeline produces the lead lists the original did.
+Testing bore out both sides of the data-coverage question. In the US Southeast, OpenStreetMap's coverage of these two business types is thin: runs for wound care near Charlotte, NC (15 mi) and home health near Greenville, SC (25 mi) started from large raw candidate sets (241 and 354 healthcare nodes) but returned zero fresh leads after classification and dedupe, because so few of the mapped places are these clinic types. In New York City (10 mi radius, December 2026), where coverage is dense, the home health search returned 30 fresh leads — real agencies across Brooklyn, Queens, and Manhattan, plus offices in Hoboken and Bayonne, NJ — with names, phone numbers, and websites; see the output files above. Wound care is the exception everywhere: the same NYC search returned zero, and an independent check casting a wider net than the tool (buildings and areas as well as points, specialty tags as well as names) confirmed OpenStreetMap has no wound-care places mapped there at all — wound centers are usually departments inside hospitals, without their own map entries. The dedupe and blocklist mechanics were also proven separately with a labelled synthetic test (known lead removed, blocked agency removed, in-set duplicate dropped, one survivor kept). Against a data source with denser wound-care coverage, the same pipeline would produce the lead lists the original did.
 
 ## License
 
