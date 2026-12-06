@@ -10,6 +10,7 @@ The code here is a from-scratch recreation of that tool, rebuilt in November 202
 verse-lead-finder/
 ├── lead_finder.py                              # The tool itself — single file, run from the command line
 ├── DESCRIPTION.md                              # Full design notes: original tool, recreation choices, test results
+├── CHANGELOG.md                                # Running record of changes to this project, documented as they happen
 ├── blocklist.txt                               # Agencies to always exclude (one name per line)
 ├── existing_leads.csv                          # Stand-in for the Salesforce existing-lead list used for dedupe
 ├── sample_output_wound_care.txt                # Sample output format — wound care search
